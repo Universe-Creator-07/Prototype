@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-hidden {
+            transform: translateX(-100%);
+        }
+        .accent-blue { color: #3b82f6; }
+        .bg-accent-blue { background-color: #3b82f6; }
+        .border-accent-blue { border-color: #3b82f6; }
+        
+        .accent-yellow { color: #facc15; }
+        .bg-accent-yellow { background-color: #facc15; }
+        .border-accent-yellow { border-color: #facc15; }
+
+        .accent-purple { color: #8b5cf6; }
+        .bg-accent-purple { background-color: #8b5cf6; }
+        .border-accent-purple { border-color: #8b5cf6; }
+
+        .accent-red { color: #ef4444; }
+        .bg-accent-red { background-color: #ef4444; }
+        .border-accent-red { border-color: #ef4444; }
+
+        .accent-green { color: #22c55e; }
+        .bg-accent-green { background-color: #22c55e; }
+        .border-accent-green { border-color: #22c55e; }
+
+        [x-cloak] { display: none !important; }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .calendar-day {
+            min-height: 120px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar absolute lg:relative w-64 h-full bg-white shadow-md z-20 transform lg:transform-none sidebar-hidden">
+            <div class="p-6">
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-2xl font-bold">🎓</span>
+                    <span class="text-xl font-bold text-gray-800">CMS</span>
+                </a>
+            </div>
+            <nav class="mt-6">
+                <a href="#dashboard" class="nav-link flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100 bg-gray-100 border-r-4 border-blue-500">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#students" class="nav-link flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+                    <i data-lucide="users" class="w-5 h-5 mr-3 accent-blue"></i>
+                    <span>Students</span>
+                </a>
+                <a href="#faculty" class="nav-link flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+                    <i data-lucide="user-check" class="w-5 h-5 mr-3 accent-yellow"></i>
+                    <span>Faculty</span>
+                </a>
+                <a href="#clubs" class="nav-link flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+                     <i data-lucide="tent-tree" class="w-5 h-5 mr-3 accent-purple"></i>
+                    <span>Clubs</span>
+                </a>
+                <a href="#events" class="nav-link flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+                    <i data-lucide="calendar" class="w-5 h-5 mr-3 accent-red"></i>
+                    <span>Events</span>
+                </a>
+                <a href="#admin" class="nav-link flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+                    <i data-lucide="shield-check" class="w-5 h-5 mr-3 accent-green"></i>
+                    <span>Admin Panel</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Navigation Bar -->
+            <header class="bg-white shadow-sm flex items-center justify-between p-4">
+                 <div class="flex items-center">
+                    <button id="menu-button" class="lg:hidden text-gray-600 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <h1 class="text-xl font-semibold text-gray-800 ml-4 hidden md:block">College Management System</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 focus:outline-none">
+                            <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=S" alt="User" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Alex Johnson</p>
+                                <p class="text-xs text-gray-500">Student</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6">
+                
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page-content">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6">📊 Dashboard</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-between border-l-4 border-blue-500">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Students</p>
+                                <p class="text-3xl font-bold text-gray-800">1,250</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i data-lucide="users" class="w-6 h-6 text-blue-500"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-between border-l-4 border-yellow-400">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Faculty</p>
+                                <p class="text-3xl font-bold text-gray-800">85</p>
+                            </div>
+                            <div class="bg-yellow-100 p-3 rounded-full">
+                                <i data-lucide="user-check" class="w-6 h-6 text-yellow-500"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-between border-l-4 border-purple-500">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Active Clubs</p>
+                                <p class="text-3xl font-bold text-gray-800">22</p>
+                            </div>
+                             <div class="bg-purple-100 p-3 rounded-full">
+                                <i data-lucide="tent-tree" class="w-6 h-6 text-purple-500"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-between border-l-4 border-red-500">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Upcoming Events</p>
+                                <p class="text-3xl font-bold text-gray-800">5</p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i data-lucide="calendar" class="w-6 h-6 text-red-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Page -->
+                <div id="students" class="page-content hidden">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6">🧑‍🎓 Student Portal</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                            <img src="https://placehold.co/128x128/E2E8F0/4A5568?text=A" alt="Student Photo" class="w-32 h-32 rounded-full border-4 border-blue-500">
+                            <div class="flex-1 text-center md:text-left">
+                                <h3 class="text-2xl font-bold text-gray-900">Alex Johnson</h3>
+                                <p class="text-gray-600">Computer Science | 3rd Year</p>
+                                <p class="text-sm text-gray-500 mt-1">Achievements: Hackathon Winner 2024, Dean's List</p>
+                                <button class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm">Apply for Club Position</button>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <div class="border-b border-gray-200">
+                                <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                                    <a href="#" class="tab-link border-blue-500 text-blue-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Certificates</a>
+                                    <a href="#" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Internships</a>
+                                    <a href="#" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Projects</a>
+                                    <a href="#" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Experiences</a>
+                                </nav>
+                            </div>
+                            <div class="py-6">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-lg font-semibold">My Certificates</h4>
+                                    <button class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 text-sm">
+                                        <i data-lucide="upload" class="inline w-4 h-4 mr-1"></i> Upload
+                                    </button>
+                                </div>
+                                <ul class="mt-4 space-y-2">
+                                    <li class="p-3 bg-gray-50 rounded-md flex justify-between items-center">
+                                        <span>AWS Cloud Practitioner</span>
+                                        <span class="text-xs font-semibold px-2 py-1 rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                                    </li>
+                                    <li class="p-3 bg-gray-50 rounded-md flex justify-between items-center">
+                                        <span>Data Science with Python</span>
+                                        <span class="text-xs font-semibold px-2 py-1 rounded-full bg-green-100 text-green-800">Approved</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty Page -->
+                <div id="faculty" class="page-content hidden">
+                     <h2 class="text-2xl font-semibold text-gray-800 mb-6">👨‍🏫 Faculty Portal</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                            <img src="https://placehold.co/128x128/FEF9C3/854D0E?text=D" alt="Faculty Photo" class="w-32 h-32 rounded-full border-4 border-yellow-400">
+                            <div class="flex-1 text-center md:text-left">
+                                <h3 class="text-2xl font-bold text-gray-900">Dr. Emily Carter</h3>
+                                <p class="text-gray-600">Professor, Computer Science Dept.</p>
+                                <p class="text-sm text-gray-500 mt-1">PhD from Stanford University | 15+ years experience</p>
+                                <p class="text-sm text-gray-500">Achievements: Published 20+ research papers</p>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold">Approval Panel</h4>
+                            <div class="mt-4 space-y-4">
+                                <!-- Certificate Approval -->
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h5 class="font-semibold">Student Certificate Approvals</h5>
+                                    <ul class="mt-2 space-y-2">
+                                        <li class="p-3 bg-white rounded-md flex justify-between items-center">
+                                            <div>
+                                                <p class="font-medium">Alex Johnson - AWS Certificate</p>
+                                                <p class="text-sm text-gray-500">Submitted on: 2025-09-01</p>
+                                            </div>
+                                            <div class="space-x-2">
+                                                <button class="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600 text-sm">Approve</button>
+                                                <button class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-sm">Reject</button>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Event Approval -->
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h5 class="font-semibold">Club Event Approvals</h5>
+                                    <ul class="mt-2 space-y-2">
+                                        <li class="p-3 bg-white rounded-md flex justify-between items-center">
+                                            <div>
+                                                <p class="font-medium">Tech Club - Hackathon 2025</p>
+                                                <p class="text-sm text-gray-500">Proposed Date: 2025-10-15</p>
+                                            </div>
+                                            <div class="space-x-2">
+                                                <button class="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600 text-sm">Approve</button>
+                                                <button class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-sm">Reject</button>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clubs Page -->
+                <div id="clubs" class="page-content hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold text-gray-800">🤝 Clubs Management</h2>
+                         <button id="create-event-btn" class="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600">
+                             <i data-lucide="plus" class="inline w-4 h-4 mr-1"></i> Create Event
+                         </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-purple-500">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <img src="https://placehold.co/64x64/E9D5FF/5B21B6?text=TC" class="w-16 h-16 rounded-lg">
+                                <div>
+                                    <h4 class="text-xl font-bold">Tech Club</h4>
+                                    <p class="text-sm text-gray-500">Exploring new technologies.</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">Coordinators: Jane Doe, John Smith</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-purple-500">
+                             <div class="flex items-center space-x-4 mb-4">
+                                <img src="https://placehold.co/64x64/E9D5FF/5B21B6?text=DC" class="w-16 h-16 rounded-lg">
+                                <div>
+                                    <h4 class="text-xl font-bold">Debate Club</h4>
+                                    <p class="text-sm text-gray-500">Art of argumentation.</p>
+                                </div>
+                            </div>
+                             <p class="text-sm text-gray-600">Coordinators: Sarah Lee, Mike Chen</p>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Past Events Gallery</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <img src="https://placehold.co/300x200/ddd/666?text=Event+1" class="rounded-lg shadow-md">
+                            <img src="https://placehold.co/300x200/ddd/666?text=Event+2" class="rounded-lg shadow-md">
+                            <img src="https://placehold.co/300x200/ddd/666?text=Event+3" class="rounded-lg shadow-md">
+                            <img src="https://placehold.co/300x200/ddd/666?text=Event+4" class="rounded-lg shadow-md">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events Page -->
+                <div id="events" class="page-content hidden">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6">📅 Events Calendar</h2>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                             <button class="p-2 rounded-full hover:bg-gray-100"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                            <h3 class="text-lg font-semibold">September 2025</h3>
+                            <button class="p-2 rounded-full hover:bg-gray-100"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                        </div>
+                        <div class="calendar-grid border-t border-l">
+                            <div class="text-center font-semibold py-2 border-r border-b bg-gray-50">Sun</div>
+                            <div class="text-center font-semibold py-2 border-r border-b bg-gray-50">Mon</div>
+                            <div class="text-center font-semibold py-2 border-r border-b bg-gray-50">Tue</div>
+                            <div class="text-center font-semibold py-2 border-r border-b bg-gray-50">Wed</div>
+                            <div class="text-center font-semibold py-2 border-r border-b bg-gray-50">Thu</div>
+                            <div class="text-center font-semibold py-2 border-r border-b bg-gray-50">Fri</div>
+                            <div class="text-center font-semibold py-2 border-r border-b bg-gray-50">Sat</div>
+                            
+                            <!-- Sample Calendar Days -->
+                            <div class="calendar-day p-2 border-r border-b text-gray-400">31</div>
+                            <div class="calendar-day p-2 border-r border-b">1</div>
+                            <div class="calendar-day p-2 border-r border-b">2</div>
+                            <div class="calendar-day p-2 border-r border-b">3
+                                <div class="mt-1 text-xs bg-red-100 text-red-800 p-1 rounded-md cursor-pointer event-details-btn">Workshop</div>
+                            </div>
+                            <div class="calendar-day p-2 border-r border-b">4</div>
+                            <div class="calendar-day p-2 border-r border-b">5</div>
+                            <div class="calendar-day p-2 border-r border-b">6</div>
+                            <div class="calendar-day p-2 border-r border-b">7</div>
+                            <div class="calendar-day p-2 border-r border-b">8</div>
+                            <div class="calendar-day p-2 border-r border-b">9</div>
+                            <div class="calendar-day p-2 border-r border-b">10</div>
+                            <div class="calendar-day p-2 border-r border-b">11</div>
+                            <div class="calendar-day p-2 border-r border-b">12
+                               <div class="mt-1 text-xs bg-purple-100 text-purple-800 p-1 rounded-md cursor-pointer event-details-btn">Tech Fest</div>
+                            </div>
+                             <div class="calendar-day p-2 border-r border-b">13</div>
+                             <div class="calendar-day p-2 border-r border-b">14</div>
+                             <div class="calendar-day p-2 border-r border-b">15</div>
+                             <div class="calendar-day p-2 border-r border-b">16</div>
+                             <div class="calendar-day p-2 border-r border-b">17</div>
+                             <div class="calendar-day p-2 border-r border-b">18</div>
+                             <div class="calendar-day p-2 border-r border-b">19</div>
+                             <div class="calendar-day p-2 border-r border-b">20</div>
+                             <div class="calendar-day p-2 border-r border-b">21</div>
+                             <div class="calendar-day p-2 border-r border-b">22</div>
+                             <div class="calendar-day p-2 border-r border-b">23</div>
+                             <div class="calendar-day p-2 border-r border-b">24</div>
+                             <div class="calendar-day p-2 border-r border-b">25</div>
+                             <div class="calendar-day p-2 border-r border-b">26</div>
+                             <div class="calendar-day p-2 border-r border-b">27</div>
+                             <div class="calendar-day p-2 border-r border-b">28</div>
+                             <div class="calendar-day p-2 border-r border-b">29</div>
+                             <div class="calendar-day p-2 border-r border-b">30</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Panel Page -->
+                <div id="admin" class="page-content hidden">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-6">🛠️ Admin Panel</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Upload Student Data -->
+                        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-green-500">
+                             <h3 class="text-lg font-semibold mb-4">Upload Student Data</h3>
+                             <p class="text-sm text-gray-600 mb-4">Upload a CSV file with student information.</p>
+                             <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                                 <i data-lucide="upload-cloud" class="w-12 h-12 mx-auto text-gray-400"></i>
+                                 <p class="mt-2 text-sm text-gray-600">Drag & drop a file or <span class="font-semibold text-green-600">browse</span></p>
+                                 <input type="file" class="hidden">
+                             </div>
+                             <button class="mt-4 w-full px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">Upload</button>
+                        </div>
+
+                        <!-- Add Faculty -->
+                        <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-green-500">
+                            <h3 class="text-lg font-semibold mb-4">Add New Faculty</h3>
+                            <form class="space-y-4">
+                                <input type="text" placeholder="Full Name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <input type="email" placeholder="Email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <input type="text" placeholder="Department" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <button type="submit" class="w-full px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">Add Faculty</button>
+                            </form>
+                        </div>
+                        
+                        <!-- Manage Issues -->
+                        <div class="bg-white p-6 rounded-lg shadow-md lg:col-span-2 border-t-4 border-green-500">
+                             <h3 class="text-lg font-semibold mb-4">Manage Issues & Reports</h3>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full bg-white">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Report ID</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Issue</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">#1024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">John Doe</td>
+                                            <td class="px-6 py-4">Certificate upload failed</td>
+                                            <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span></td>
+                                            <td class="px-6 py-4 whitespace-nowrap"><button class="text-green-600 hover:text-green-900">Resolve</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <!-- Create Event Modal -->
+    <div id="event-modal" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold">Create New Event</h3>
+                <button id="close-event-modal" class="text-gray-500 hover:text-gray-800">&times;</button>
+            </div>
+            <form class="space-y-4">
+                <input type="text" placeholder="Event Title" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <input type="date" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <textarea placeholder="Description" rows="3" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+                <input type="text" placeholder="Venue" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <input type="file" multiple class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100">
+                <div class="flex justify-end space-x-4">
+                    <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Event Details Modal -->
+    <div id="event-details-modal" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">Event Details</h3>
+                <button id="close-event-details-modal" class="text-gray-500 hover:text-gray-800">&times;</button>
+            </div>
+            <div>
+                <h4 class="text-2xl font-bold text-red-600">Tech Fest 2025</h4>
+                <p class="text-sm text-gray-500 mt-1">Related Club: Tech Club</p>
+                <p class="mt-4 text-gray-700">Join us for the biggest tech event of the year! A day full of coding challenges, guest speakers, and project showcases.</p>
+                <div class="mt-6 space-y-2 text-gray-600">
+                    <p><strong><i data-lucide="calendar" class="inline w-4 h-4 mr-2"></i>Date:</strong> September 12, 2025</p>
+                    <p><strong><i data-lucide="map-pin" class="inline w-4 h-4 mr-2"></i>Venue:</strong> Main Auditorium</p>
+                    <p><strong><i data-lucide="user-check" class="inline w-4 h-4 mr-2"></i>Faculty in Charge:</strong> Dr. Emily Carter</p>
+                </div>
+                 <div class="flex justify-end mt-6">
+                    <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 close-details-btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            lucide.createIcons();
+
+            const menuButton = document.getElementById('menu-button');
+            const sidebar = document.getElementById('sidebar');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageContents = document.querySelectorAll('.page-content');
+            
+            const createEventBtn = document.getElementById('create-event-btn');
+            const eventModal = document.getElementById('event-modal');
+            const closeEventModalBtn = document.getElementById('close-event-modal');
+            
+            const eventDetailsBtns = document.querySelectorAll('.event-details-btn');
+            const eventDetailsModal = document.getElementById('event-details-modal');
+            const closeEventDetailsBtns = document.querySelectorAll('.close-details-btn, #close-event-details-modal');
+
+
+            // Sidebar toggle for mobile
+            menuButton.addEventListener('click', () => {
+                sidebar.classList.toggle('sidebar-hidden');
+            });
+
+            // Page navigation
+            function showPage(pageId) {
+                pageContents.forEach(page => {
+                    if (page.id === pageId) {
+                        page.classList.remove('hidden');
+                    } else {
+                        page.classList.add('hidden');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    
+                    navLinks.forEach(l => {
+                        l.classList.remove('bg-gray-100', 'border-r-4', 'border-blue-500');
+                    });
+                    
+                    link.classList.add('bg-gray-100', 'border-r-4', 'border-blue-500');
+                    
+                    const pageId = link.getAttribute('href').substring(1);
+                    showPage(pageId);
+                    
+                    // Hide sidebar on mobile after click
+                    if(window.innerWidth < 1024) {
+                        sidebar.classList.add('sidebar-hidden');
+                    }
+                });
+            });
+            
+            // Create Event Modal
+            if(createEventBtn) {
+                createEventBtn.addEventListener('click', () => {
+                    eventModal.classList.remove('hidden');
+                    eventModal.classList.add('flex');
+                });
+            }
+
+            if(closeEventModalBtn) {
+                closeEventModalBtn.addEventListener('click', () => {
+                    eventModal.classList.add('hidden');
+                    eventModal.classList.remove('flex');
+                });
+            }
+
+            // Event Details Modal
+            eventDetailsBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    eventDetailsModal.classList.remove('hidden');
+                    eventDetailsModal.classList.add('flex');
+                    lucide.createIcons(); // Re-render icons if they are in the modal
+                });
+            });
+            
+            closeEventDetailsBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    eventDetailsModal.classList.add('hidden');
+                    eventDetailsModal.classList.remove('flex');
+                });
+            });
+
+
+            // Close modal on outside click
+            window.addEventListener('click', (event) => {
+                if (event.target === eventModal) {
+                    eventModal.classList.add('hidden');
+                    eventModal.classList.remove('flex');
+                }
+                if (event.target === eventDetailsModal) {
+                    eventDetailsModal.classList.add('hidden');
+                    eventDetailsModal.classList.remove('flex');
+                }
+            });
+
+            // Set initial page
+            showPage('dashboard');
+        });
+    </script>
+</body>
+</html>
+
